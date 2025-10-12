@@ -1,7 +1,24 @@
-# 🌙 Moonlit – Proyecto Final (Curso Full Stack)
+# 🌙 Moonlit – Proyecto Final Frontend (Curso Full Stack)
 
 Este repositorio contiene la **parte Frontend** del proyecto final del curso de **Desarrollo Full Stack**.
-Está desarrollado en **Angular** y se conecta con el **Backend en .NET**, donde trabajamos con APIs, ORM y persistencia de datos.
+Está desarrollado en **Angular** con **TypeScript**, **HTML** y **CSS**.
+
+## 🔄 Estado del Proyecto
+
+**⚠️ En proceso de desarrollo**
+
+### 🛠️ Herramientas Utilizadas
+- Angular
+- TypeScript
+- HTML
+- CSS
+
+[👉 Repo con apuntes](https://github.com/KaruG1999/FullStack_UTN-GS)
+
+### Pendientes
+- 🎨 Mejorar el CSS para ser más fiel al prototipo de Figma
+- 🔌 Implementar llamadas a APIs externas
+- 🔧 Utilizar lo aprendido en Backend para generar endpoints propios y consumirlos desde la web
 
 ---
 
@@ -9,7 +26,7 @@ Está desarrollado en **Angular** y se conecta con el **Backend en .NET**, donde
 
 - Desarrollar la interfaz de usuario y la lógica de presentación.
 - Aplicar componentes, directivas, servicios y ruteo en Angular.
-- Integrar el Frontend con el Backend para construir una aplicación completa cliente-servidor.
+- Construir una aplicación web moderna y funcional.
 
 ---
 
