@@ -8,9 +8,9 @@ import { SwitchMood } from '../../ui/switch-mood/switch-mood';
   selector: 'app-header',
   imports: [NavBar, PrimaryButton, ButtonLike, SwitchMood],
   templateUrl: './header.html',
-  styleUrl: './header.css',
+  styleUrls: ['./header.css'],
 })
 export class Header {
-  title: string = 'Moon';
-  description: string = '2009 | Sci-Fi | 1 Season';
+  title = 'Moon';
+  description = '2009 | Sci-Fi | 1 Season';
 }

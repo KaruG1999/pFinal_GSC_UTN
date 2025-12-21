@@ -1,12 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { Category } from '../../../../interfaces/category.model';
-import { CommonModule } from '@angular/common';
+import { Category } from '../../../interfaces';
 
 @Component({
   selector: 'app-category-container',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './category-container.html',
-  styleUrl: './category-container.css',
+  styleUrls: ['./category-container.css'],
 })
 export class CategoryContainer {
   @Input() categories: Category[] = [];

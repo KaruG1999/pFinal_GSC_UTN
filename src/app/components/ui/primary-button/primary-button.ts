@@ -4,8 +4,8 @@ import { Component } from '@angular/core';
   selector: 'app-primary-button',
   imports: [],
   templateUrl: './primary-button.html',
-  styleUrl: './primary-button.css'
+  styleUrls: ['./primary-button.css'],
 })
 export class PrimaryButton {
-  text: string = 'Watch now';
+  text = 'Watch now';
 }

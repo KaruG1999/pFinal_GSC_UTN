@@ -4,16 +4,13 @@ import { Component, Input, EventEmitter, Output } from '@angular/core';
   selector: 'app-child',
   imports: [],
   templateUrl: './child.html',
-  styleUrl: './child.css',
+  styleUrls: ['./child.css'],
 })
 export class Child {
-  // Hacer input desde componente hijo
-  @Input() message: string = 'Mensaje desde el componente hijo';
-
-  // Hacer output desde componente hijo
+  @Input() message = 'Mensaje desde el componente hijo';
   @Output() childClick = new EventEmitter<string>();
-  // Output function llamada desde html
-  onClick() {
+
+  onClick(): void {
     this.childClick.emit('Mensaje enviado desde el componente hijo');
   }
 }

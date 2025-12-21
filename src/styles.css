@@ -1,127 +1,92 @@
 :root {
-  --body-XS-font-family: 'Roboto', Helvetica;
-  --body-XS-font-size: 12px;
-  --body-XS-font-style: normal;
-  --body-XS-font-weight: 400;
-  --body-XS-letter-spacing: 0px;
-  --body-XS-line-height: 139.9999976158142%;
-  --colecci-n-variable-ceil: rgba(146, 149, 208, 1);
+  /* Layout */
+  --content-max-width: 1200px;
+  --section-padding: 0 40px;
+
+  /* Typography */
+  --font-primary: 'Poppins', Helvetica, sans-serif;
+  --font-display: 'Playfair Display SC', serif;
+
+  /* Section titles */
+  --section-title-size: 1.5rem;
+  --section-title-weight: 600;
+
+  /* Colors */
+  --color-chinese-black: rgba(10, 17, 26, 1);
+  --color-yinmn-blue: #294a8f;
+  --color-lavender: rgba(216, 208, 231, 1);
+  --color-wine-red: rgba(163, 14, 43, 1);
+  --color-white: rgba(255, 255, 255, 1);
+  --color-gray-60: rgba(105, 112, 119, 1);
+  --color-gray-90: rgba(33, 39, 42, 1);
+
+  /* Legacy variables (for compatibility) */
   --coleccion-variable-chinese-black: rgba(10, 17, 26, 1);
-  --coleccion-variable-languid-lavender: rgba(216, 208, 231, 1);
-  --coleccion-variable-old-lavender: rgba(124, 93, 114, 1);
-  --coleccion-variable-pale-cerulean: rgba(159, 183, 227, 1);
-  --coleccion-variable-pink-lavender: rgba(223, 187, 202, 1);
-  --coleccion-variable-twilight-lavender: rgba(119, 73, 114, 1);
-  --coleccion-variable-vampire-black: rgba(14, 2, 4, 1);
-  --coleccion-variable-wine-red: rgba(163, 14, 43, 1);
   --coleccion-variable-yinmn-blue: #294a8f;
-  --coolgray-60: rgba(105, 112, 119, 1);
-  --coolgray-90: rgba(33, 39, 42, 1);
   --defaultwhite: rgba(255, 255, 255, 1);
-  --other-menu-m-font-family: 'Roboto', Helvetica;
-  --other-menu-m-font-size: 16px;
-  --other-menu-m-font-style: normal;
-  --other-menu-m-font-weight: 500;
-  --other-menu-m-letter-spacing: 0px;
-  --other-menu-m-line-height: 100%;
-  --playfair-display-SC-font-family: 'Playfair Display SC', Helvetica;
-  --playfair-display-SC-font-size: 32px;
-  --playfair-display-SC-font-style: normal;
-  --playfair-display-SC-font-weight: 700;
-  --playfair-display-SC-letter-spacing: 3.2px;
-  --playfair-display-SC-line-height: 40px;
-  --poppins-medium-font-family: 'Poppins', Helvetica;
-  --poppins-medium-font-size: 18px;
-  --poppins-medium-font-style: normal;
-  --poppins-medium-font-weight: 500;
-  --poppins-medium-letter-spacing: 0px;
-  --poppins-medium-line-height: 24px;
-  --poppins-regular-font-family: 'Poppins', Helvetica;
-  --poppins-regular-font-size: 16px;
-  --poppins-regular-font-style: normal;
-  --poppins-regular-font-weight: 400;
-  --poppins-regular-letter-spacing: 0px;
-  --poppins-regular-line-height: 24px;
+  --coolgray-60: rgba(105, 112, 119, 1);
   --poppins-semibold-font-family: 'Poppins', Helvetica;
   --poppins-semibold-font-size: 16px;
   --poppins-semibold-font-style: normal;
   --poppins-semibold-font-weight: 600;
-  --poppins-semibold-letter-spacing: 0px;
-  --poppins-semibold-line-height: 24px;
-  --x-8: rgba(255, 255, 255, 1);
+  --poppins-medium-font-family: 'Poppins', Helvetica;
 }
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-/* Agrego por breve espacio a la derecha de app */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow-x: hidden; /* elimina cualquier scroll horizontal */
+  overflow-x: hidden;
+  font-family: var(--font-primary);
 }
 
 body {
-  background: linear-gradient(to bottom right, #0A111A,#0A111A, #1C2F48,#315480);
-  background-attachment: fixed; /* fondo fijo al scrollear */
+  background: linear-gradient(to bottom right, #0a111a, #0a111a, #1c2f48, #315480);
+  background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
-/* importante: no forzar altura al app-root */
 app-root {
   display: block;
   min-height: 100%;
 }
 
+/* Global section title styles */
+.section-title {
+  font-family: var(--font-primary);
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
 
-/* Breakpoints globales */
+/* Tablet */
 @media (max-width: 1024px) {
-  body {
-    font-size: var(--poppins-regular-font-size);
+  :root {
+    --section-padding: 0 30px;
+    --section-title-size: 1.4rem;
   }
 }
 
-@media (max-width: 725px) {
-  body {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  h1, h2 {
-    font-size: 20px;
-  }
-
-  .card {
-    flex-direction: column;
-    align-items: center;
+/* Mobile large */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 0 20px;
+    --section-title-size: 1.3rem;
   }
 }
 
+/* Mobile small */
 @media (max-width: 425px) {
-  body {
-    font-size: 12px;
-  }
-
-  h1, h2 {
-    font-size: 18px;
-    text-align: center;
-  }
-
-  .card img {
-    width: 100%;
-    height: auto;
-  }
-
-  .card {
-    width: 100%;
-    padding: 1rem;
-  }
-
-  button {
-    width: 100%;
-    margin-top: 10px;
+  :root {
+    --section-padding: 0 16px;
+    --section-title-size: 1.2rem;
   }
 }

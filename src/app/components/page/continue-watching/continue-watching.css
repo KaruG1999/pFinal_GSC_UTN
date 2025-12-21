@@ -1,23 +1,23 @@
 .continue-container {
-  margin: 2rem 0;
+  max-width: var(--content-max-width);
+  margin: 2rem auto;
+  padding: var(--section-padding);
   color: white;
 }
 
 .cards-grid {
   display: flex;
-  flex-wrap: wrap; /* permite que las cards bajen si no entran */
+  flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center; /* centradas en desktop */
-  margin: 20px;
-  width: 100%;
+  justify-content: flex-start;
 }
 
-h2 {
-  font-family: var(--poppins-semibold-font-family);
-  font-size: var(--poppins-semibold-font-size);
-  font-style: var(--poppins-semibold-font-style);
-  color: aliceblue;
-  padding: 20px 0 0 40px;
+.continue-container .section-title {
+  font-family: var(--font-primary);
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  color: var(--color-white);
+  margin-bottom: 1rem;
 }
 
 .card {

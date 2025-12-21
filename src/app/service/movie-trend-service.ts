@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Movie } from '../../interfaces/movies.interface';
+import { Movie } from '../interfaces';
 
 @Injectable({
-  providedIn: 'root', // Servicio disponible en toda la aplicación
+  providedIn: 'root',
 })
 export class MovieTrendService {
   private movies: Movie[] = [

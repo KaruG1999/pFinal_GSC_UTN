@@ -1,23 +1,20 @@
 .trending-container {
-  padding: 10px; /* espacio arriba y abajo */
-  border-radius: 8px;
-  margin: 10px; /* espacio alrededor del contenedor */
+  max-width: var(--content-max-width);
+  margin: 2rem auto;
+  padding: var(--section-padding);
 }
 
-h2{
-    font-family: var(--poppins-semibold-font-family);
-    font-size: var(--poppins-semibold-font-size);
-    font-style: var(--poppins-semibold-font-style);
-    color: aliceblue;
-    padding: 20px 0 0 20px;
-
+.trending-container h2 {
+  font-family: var(--font-primary);
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  color: var(--color-white);
+  margin-bottom: 1rem;
 }
 
 .movie-list-container {
-  height: auto;        /* se adapta al contenido */
-  max-height: 80vh;    /* como máximo 80% de la pantalla */
+  height: auto;
+  max-height: 80vh;
   margin: 0 auto;
-  padding: 0.5rem;       /* menos espacio interior */
+  padding: 0.5rem 0;
 }
-
-

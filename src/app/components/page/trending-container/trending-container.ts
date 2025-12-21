@@ -5,8 +5,6 @@ import { ListCard1 } from '../../ui/list-card1/list-card1';
   selector: 'app-trending-container',
   imports: [ListCard1],
   templateUrl: './trending-container.html',
-  styleUrl: './trending-container.css'
+  styleUrls: ['./trending-container.css'],
 })
-export class TrendingContainer {
-
-}
+export class TrendingContainer {}

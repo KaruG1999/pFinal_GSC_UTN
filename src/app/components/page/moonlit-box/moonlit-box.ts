@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-moonlit-box',
   imports: [],
   templateUrl: './moonlit-box.html',
-  styleUrl: './moonlit-box.css'
+  styleUrls: ['./moonlit-box.css'],
 })
-export class MoonlitBox {
-
-}
+export class MoonlitBox {}

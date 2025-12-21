@@ -4,12 +4,12 @@ import { Component } from '@angular/core';
   selector: 'app-switch-mood',
   imports: [],
   templateUrl: './switch-mood.html',
-  styleUrl: './switch-mood.css'
+  styleUrls: ['./switch-mood.css'],
 })
 export class SwitchMood {
-  isDarkMode: boolean = true;
+  isDarkMode = true;
 
-  toggleMood() {
+  toggleMood(): void {
     this.isDarkMode = !this.isDarkMode;
   }
 }

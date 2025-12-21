@@ -5,4 +5,5 @@ export interface Movie {
   description: string;
   image?: string;
   genre?: string;
+  liked?: boolean;
 }
