@@ -1,0 +1,68 @@
+<section class="container page">
+  <header class="page-head">
+    <h1>Explorar</h1>
+    <p>Películas y series de fantasía, misterio y romance para ver de noche.</p>
+  </header>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    <label for="buscar" class="sr-only">Buscar por título o historia</label>
+    <input
+      #searchInput
+      id="buscar"
+      type="search"
+      placeholder="Buscar por título o historia…"
+      autocomplete="off"
+      [value]="query()"
+      (input)="onSearch(searchInput.value)"
+    />
+  </div>
+
+  <nav class="genres" aria-label="Filtrar por género">
+    <a
+      routerLink="/explorar"
+      [queryParams]="{ genero: null }"
+      queryParamsHandling="merge"
+      replaceUrl
+      [class.active]="!activeCategory()"
+      [attr.aria-current]="!activeCategory() ? 'true' : null"
+    >
+      Todos
+    </a>
+    @for (cat of categories; track cat.slug) {
+      <a
+        routerLink="/explorar"
+        [queryParams]="{ genero: cat.slug }"
+        queryParamsHandling="merge"
+        replaceUrl
+        [class.active]="activeCategory()?.slug === cat.slug"
+        [attr.aria-current]="activeCategory()?.slug === cat.slug ? 'true' : null"
+      >
+        {{ cat.genre }}
+      </a>
+    }
+  </nav>
+
+  <p class="count" aria-live="polite">
+    {{ results().length }} {{ results().length === 1 ? 'título' : 'títulos' }}
+    @if (activeCategory(); as cat) {
+      de {{ cat.genre.toLowerCase() }}
+    }
+    @if (query()) {
+      para “{{ query() }}”
+    }
+  </p>
+
+  @if (results().length) {
+    <ul class="grid">
+      @for (movie of results(); track movie.id) {
+        <li><app-movie-card [movie]="movie" /></li>
+      }
+    </ul>
+  } @else {
+    <div class="empty">
+      <p>No encontramos títulos con esa combinación.</p>
+      <button type="button" class="btn btn-ghost" (click)="clearFilters()">Ver todo el catálogo</button>
+    </div>
+  }
+</section>

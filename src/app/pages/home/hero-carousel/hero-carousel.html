@@ -1,0 +1,60 @@
+<section
+  class="hero"
+  aria-roledescription="carrusel"
+  aria-label="Títulos destacados"
+  (focusin)="onFocusIn($event)"
+  (focusout)="onFocusOut($event)"
+>
+  <!-- Fondos apilados: cambian con un fundido cruzado -->
+  <div class="slides" aria-hidden="true">
+    @for (movie of movies(); track movie.id; let i = $index) {
+      <div class="slide" [class.active]="i === index()">
+        <img
+          [src]="movie.backdrop ?? movie.image"
+          [style.object-position]="movie.backdropFocus ?? null"
+          alt=""
+          [attr.fetchpriority]="i === 0 ? 'high' : null"
+          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          decoding="async"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="container content" aria-live="polite">
+    @for (movie of activeAsList(); track movie.id) {
+      <div class="copy">
+        <p class="label">{{ movie.type }} · {{ movie.genres[0] }}</p>
+        <h1 [class.long]="movie.title.length > 22">{{ movie.title }}</h1>
+        <p class="meta">
+          <span>{{ movie.year }}</span>
+          <span>{{ movie.duration }}</span>
+          <span>{{ movie.genres.join(', ') }}</span>
+        </p>
+        <p class="synopsis">{{ movie.synopsis }}</p>
+        <div class="actions">
+          <a class="btn" [routerLink]="['/pelicula', movie.id]">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+            Ver detalles
+          </a>
+          <app-like-button [movieId]="movie.id" [title]="movie.title" size="large" />
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Pausa discreta: el contenido que se mueve solo debe poder detenerse (WCAG 2.2.2) -->
+  <button
+    type="button"
+    class="pause"
+    [attr.aria-label]="userPaused() ? 'Reanudar el carrusel' : 'Pausar el carrusel'"
+    [attr.aria-pressed]="userPaused()"
+    (click)="userPaused.set(!userPaused())"
+  >
+    @if (userPaused()) {
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+    } @else {
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+    }
+  </button>
+</section>

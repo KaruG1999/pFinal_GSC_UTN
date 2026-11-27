@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-link {
+  margin-right: 8px;
+}
+
+.arrow {
+  width: 38px;
+  height: 38px;
+  display: none;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--moon);
+  transition:
+    background-color 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* En mobile se desliza con el dedo; las flechas aparecen con mouse */
+@media (hover: hover) and (pointer: fine) {
+  .arrow {
+    display: grid;
+  }
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(150px, 42vw, 210px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  /* la fila llega hasta el borde de la pantalla */
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 6px var(--gutter) 10px;
+}
+
+.track.wide {
+  grid-auto-columns: clamp(260px, 78vw, 400px);
+}
+
+.track.ranked {
+  grid-auto-columns: clamp(210px, 62vw, 270px);
+  gap: 24px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}

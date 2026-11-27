@@ -1,14 +1,9 @@
-<!-- Buena práctica -->
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<app-header></app-header>
+<app-header />
 
-<router-outlet></router-outlet>
+<main id="contenido">
+  <router-outlet />
+</main>
 
-<app-footer></app-footer>
-
-
-
-
-<!-- <h1>App principal</h1>
-<app-saludo></app-saludo>
-<app-child [message]="'Valor desde el componente padre'" (childClick)="onChildClick($event)"></app-child> -->
+<app-footer />

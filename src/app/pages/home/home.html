@@ -1,0 +1,86 @@
+<app-hero-carousel [movies]="heroMovies" />
+
+<!-- Tendencias -->
+<app-movie-row appReveal heading="Tendencias" link="/explorar" linkText="Ver catálogo">
+  @for (movie of trending; track movie.id; let i = $index) {
+    <app-movie-card [movie]="movie" [priority]="i < 4" />
+  }
+</app-movie-row>
+
+<!-- Seguir viendo -->
+<app-movie-row appReveal heading="Seguir viendo" variant="wide">
+  @for (item of inProgress; track item.movie.id) {
+    <app-movie-card [movie]="item.movie" variant="wide" [progress]="item.progress" />
+  }
+</app-movie-row>
+
+<!-- Imprescindibles: ranking editorial con números grandes -->
+<app-movie-row appReveal heading="Imprescindibles de Moonlit" variant="ranked">
+  @for (movie of essentials; track movie.id; let i = $index) {
+    <a class="ranked" [routerLink]="['/pelicula', movie.id]" [attr.aria-label]="(i + 1) + '. ' + movie.title">
+      <span class="rank" aria-hidden="true">{{ i + 1 }}</span>
+      <span class="ranked-poster">
+        <img [src]="movie.image" alt="" loading="lazy" />
+      </span>
+    </a>
+  }
+</app-movie-row>
+
+<!-- Géneros: cinta que se desplaza sola -->
+<section appReveal class="section genres" aria-labelledby="generos-title">
+  <div class="container section-head">
+    <h2 id="generos-title" class="section-title">Explorá por género</h2>
+    <a class="section-link" routerLink="/explorar">Ver todos</a>
+  </div>
+
+  <div class="marquee">
+    <ul class="marquee-track">
+      @for (cat of categories; track cat.slug) {
+        <li>
+          <a class="category" routerLink="/explorar" [queryParams]="{ genero: cat.slug }">
+            <img [src]="cat.image" alt="" loading="lazy" />
+            <span>{{ cat.genre }}</span>
+          </a>
+        </li>
+      }
+      <!-- Copia para que la cinta sea continua (oculta para lectores de pantalla y teclado) -->
+      @for (cat of categories; track cat.slug) {
+        <li aria-hidden="true">
+          <a class="category" routerLink="/explorar" [queryParams]="{ genero: cat.slug }" tabindex="-1">
+            <img [src]="cat.image" alt="" loading="lazy" />
+            <span>{{ cat.genre }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Destacada -->
+<section appReveal class="container section featured" aria-labelledby="featured-title">
+  <a class="featured-media" [routerLink]="['/pelicula', featured.id]" tabindex="-1" aria-hidden="true">
+    <img [src]="featured.image" alt="" loading="lazy" />
+  </a>
+  <div class="featured-info">
+    <p class="label">Joya de la ciencia ficción</p>
+    <h2 id="featured-title">{{ featured.title }}</h2>
+    <p class="meta">
+      <span>{{ featured.year }}</span>
+      <span>{{ featured.duration }}</span>
+      <span>{{ featured.genres.join(', ') }}</span>
+    </p>
+    <p class="featured-synopsis">{{ featured.synopsis }}</p>
+    <div class="actions">
+      <a class="btn" [routerLink]="['/pelicula', featured.id]">Ver detalles</a>
+      <app-like-button [movieId]="featured.id" [title]="featured.title" size="large" />
+    </div>
+  </div>
+</section>
+
+<!-- Frase de la marca -->
+<section appReveal class="container section">
+  <div class="quote">
+    <span class="moon" aria-hidden="true"></span>
+    <p>Descubrí historias bajo la luz de la luna</p>
+  </div>
+</section>

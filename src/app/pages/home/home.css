@@ -1,0 +1,260 @@
+.label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--lavender);
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Destacada ----------------------------------------------------------- */
+.featured {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.featured-media {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+}
+
+.featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
+}
+
+.featured-media:hover img {
+  scale: 1.04;
+}
+
+.featured h2 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  margin-bottom: 14px;
+}
+
+.featured-synopsis {
+  margin: 16px 0 28px;
+  color: rgba(236, 232, 245, 0.82);
+  max-width: 54ch;
+}
+
+@media (min-width: 900px) {
+  .featured {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+  }
+}
+
+/* --- Frase con luna ------------------------------------------------------ */
+.quote {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 48px 24px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(41, 74, 143, 0.5), transparent 65%),
+    var(--night-1);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.quote p {
+  position: relative;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Luna que respira suavemente detrás del texto */
+.moon {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4efff 0%, #b9a6ea 45%, transparent 72%);
+  opacity: 0.22;
+  filter: blur(6px);
+  animation: respirar 6s ease-in-out infinite alternate;
+}
+
+@keyframes respirar {
+  to {
+    opacity: 0.34;
+    transform: scale(1.08);
+  }
+}
+
+/* --- Géneros: cinta automática --------------------------------------- */
+.marquee {
+  overflow: hidden;
+  /* bordes difuminados, como en las plataformas de streaming */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 8px 0 12px;
+  animation: desplazar 45s linear infinite;
+}
+
+/* Se frena para poder elegir con el mouse o el teclado */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes desplazar {
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+.category {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(200px, 48vw, 280px);
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px var(--line);
+  transition:
+    box-shadow 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.category img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.7s var(--ease-out);
+}
+
+.category::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(7, 11, 22, 0.75), rgba(7, 11, 22, 0.3));
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.category span {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+}
+
+@media (hover: hover) {
+  .category:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(185, 166, 234, 0.5),
+      0 0 32px rgba(185, 166, 234, 0.25);
+  }
+
+  .category:hover img {
+    scale: 1.08;
+  }
+}
+
+/* Sin movimiento: fila deslizable a mano, sin la copia */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    padding-inline: var(--gutter);
+  }
+
+  .marquee-track [aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* --- Imprescindibles: número grande + póster ---------------------------- */
+.ranked {
+  display: flex;
+  align-items: flex-end;
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+}
+
+.rank {
+  flex: 0 0 auto;
+  margin-right: -18px;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 16vw, 10rem);
+  font-weight: 700;
+  line-height: 0.72;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(185, 166, 234, 0.8);
+  text-shadow: 0 0 40px rgba(185, 166, 234, 0.15);
+  transition: -webkit-text-stroke-color 0.3s var(--ease-out);
+}
+
+.ranked-poster {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.ranked-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .ranked:hover .rank {
+    -webkit-text-stroke-color: var(--lavender);
+  }
+
+  .ranked:hover .ranked-poster {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(185, 166, 234, 0.45),
+      0 18px 40px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(185, 166, 234, 0.18);
+  }
+
+  .ranked:hover img {
+    scale: 1.05;
+  }
+}

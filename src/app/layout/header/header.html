@@ -1,0 +1,67 @@
+<!-- Íconos reutilizados en la barra inferior (mobile) -->
+<ng-template #icono let-name>
+  @switch (name) {
+    @case ('home') {
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" /></svg>
+    }
+    @case ('compass') {
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>
+    }
+    @case ('heart') {
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+    }
+  }
+</ng-template>
+
+<header class="header" [class.scrolled]="scrolled()">
+  <div class="container bar">
+    <a routerLink="/" class="brand" aria-label="Moonlit, inicio">
+      <img src="img/logo-icono.webp" alt="" width="194" height="128" />
+      <span>Moonlit</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        @for (link of links; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: link.exact }"
+              ariaCurrentWhenActive="page"
+            >
+              {{ link.label }}
+              @if (link.path === '/mi-lista' && myList.count() > 0) {
+                <span class="badge" aria-label="películas guardadas">{{ myList.count() }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a routerLink="/explorar" [queryParams]="{ buscar: '' }" class="search" aria-label="Buscar películas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    </a>
+  </div>
+</header>
+
+<!-- Barra inferior en mobile -->
+<nav class="tabbar" aria-label="Principal">
+  @for (link of links; track link.path) {
+    <a
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: link.exact }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="tab-icon">
+        <ng-container *ngTemplateOutlet="icono; context: { $implicit: link.icon }" />
+        @if (link.path === '/mi-lista' && myList.count() > 0) {
+          <span class="dot" aria-hidden="true"></span>
+        }
+      </span>
+      {{ link.label }}
+    </a>
+  }
+</nav>

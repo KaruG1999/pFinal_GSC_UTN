@@ -1,0 +1,41 @@
+<a class="card" [class.wide]="variant() === 'wide'" [routerLink]="['/pelicula', movie().id]">
+  <div class="media">
+    <img
+      [src]="movie().image"
+      [style.object-position]="movie().focus ?? null"
+      alt=""
+      [attr.loading]="priority() ? 'eager' : 'lazy'"
+      decoding="async"
+    />
+    <div class="like-slot">
+      <app-like-button [movieId]="movie().id" [title]="movie().title" />
+    </div>
+
+    <!-- Vista previa al pasar el mouse (solo pósters y dispositivos con mouse) -->
+    @if (variant() === 'poster') {
+      <div class="preview" aria-hidden="true">
+        <p class="preview-genres">{{ movie().genres.join(' · ') }}</p>
+        <p class="preview-synopsis">{{ movie().synopsis }}</p>
+        <span class="preview-cta">Ver detalles</span>
+      </div>
+    }
+
+    @if (variant() === 'wide' && progress() !== null) {
+      <div class="progress" role="progressbar" aria-label="Progreso" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+        <span [style.width.%]="progress()"></span>
+      </div>
+    }
+  </div>
+
+  <div class="info">
+    <h3 class="title">{{ movie().title }}</h3>
+    <p class="meta">
+      <span>{{ movie().year }}</span>
+      @if (variant() === 'wide' && progress() !== null) {
+        <span>{{ progress() }}% visto</span>
+      } @else {
+        <span>{{ movie().genres[0] }}</span>
+      }
+    </p>
+  </div>
+</a>

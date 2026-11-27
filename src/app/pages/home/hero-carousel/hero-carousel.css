@@ -1,0 +1,173 @@
+.hero {
+  position: relative;
+  min-height: min(100svh, 940px);
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--header-h) + 40px) 0 40px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* --- Fondos --- */
+.slides,
+.slide {
+  position: absolute;
+  inset: 0;
+}
+
+.slides {
+  z-index: -1;
+}
+
+.slide {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Zoom lento solo en el fondo activo (efecto Ken Burns) */
+.slide.active img {
+  animation: acercar 8s linear both;
+}
+
+@keyframes acercar {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Velo para legibilidad: abajo funde con la página, a la izquierda oscurece el texto */
+.slides::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--night-0) 0%, rgba(7, 11, 22, 0.55) 32%, transparent 62%),
+    linear-gradient(to right, rgba(7, 11, 22, 0.85) 0%, rgba(7, 11, 22, 0.35) 45%, transparent 75%);
+}
+
+/* --- Texto --- */
+.copy {
+  max-width: 640px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--lavender);
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  margin-bottom: 18px;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Títulos largos: un poco más chicos para no ocupar media pantalla */
+h1.long {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.synopsis {
+  margin: 16px 0 28px;
+  font-size: 1.02rem;
+  color: rgba(236, 232, 245, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* El texto entra escalonado cada vez que cambia el título */
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: entrar 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .copy > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .copy > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .copy > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
+
+  .copy > :nth-child(5) {
+    animation-delay: 0.24s;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    filter: blur(6px);
+  }
+}
+
+/* --- Botón de pausa (discreto) --- */
+.pause {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 40px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--moon);
+  background: rgba(7, 11, 22, 0.35);
+  border: 1px solid var(--line);
+  opacity: 0.5;
+  transition:
+    opacity 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.pause:hover,
+.pause:focus-visible {
+  opacity: 1;
+  background: rgba(7, 11, 22, 0.6);
+}
+
+.pause svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 100svh;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .pause {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}

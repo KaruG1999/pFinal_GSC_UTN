@@ -1,92 +1,283 @@
-:root {
-  /* Layout */
-  --content-max-width: 1200px;
-  --section-padding: 0 40px;
+/* ==========================================================================
+   Moonlit — estilos globales
+   Tokens de diseño, base, botones y utilidades compartidas.
+   Cada componente tiene además su propio CSS encapsulado.
+   ========================================================================== */
 
-  /* Typography */
-  --font-primary: 'Poppins', Helvetica, sans-serif;
-  --font-display: 'Playfair Display SC', serif;
-
-  /* Section titles */
-  --section-title-size: 1.5rem;
-  --section-title-weight: 600;
-
-  /* Colors */
-  --color-chinese-black: rgba(10, 17, 26, 1);
-  --color-yinmn-blue: #294a8f;
-  --color-lavender: rgba(216, 208, 231, 1);
-  --color-wine-red: rgba(163, 14, 43, 1);
-  --color-white: rgba(255, 255, 255, 1);
-  --color-gray-60: rgba(105, 112, 119, 1);
-  --color-gray-90: rgba(33, 39, 42, 1);
-
-  /* Legacy variables (for compatibility) */
-  --coleccion-variable-chinese-black: rgba(10, 17, 26, 1);
-  --coleccion-variable-yinmn-blue: #294a8f;
-  --defaultwhite: rgba(255, 255, 255, 1);
-  --coolgray-60: rgba(105, 112, 119, 1);
-  --poppins-semibold-font-family: 'Poppins', Helvetica;
-  --poppins-semibold-font-size: 16px;
-  --poppins-semibold-font-style: normal;
-  --poppins-semibold-font-weight: 600;
-  --poppins-medium-font-family: 'Poppins', Helvetica;
+/* Tono ambiente: lo cambia el hero según la película activa.
+   Registrado con @property para que el cambio de color sea una transición suave. */
+@property --tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #294a8f;
 }
-* {
+
+:root {
+  /* Noche: fondos de más oscuro a más claro */
+  --night-0: #070b16;
+  --night-1: #0c1223;
+  --night-2: #131b33;
+  --night-3: #1b2645;
+
+  /* Luz de luna */
+  --moon: #ece8f5;
+  --muted: #a6abc4;
+  --lavender: #b9a6ea;
+  --lavender-soft: rgba(185, 166, 234, 0.14);
+  --glow: rgba(185, 166, 234, 0.35);
+  --line: rgba(216, 208, 231, 0.12);
+
+  /* Tipografía */
+  --font-display: 'Playfair Display SC', Georgia, serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Forma */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  /* Ritmo */
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(56px, 8vw, 96px);
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow-x: hidden;
-  font-family: var(--font-primary);
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  transition: --tone 1.4s var(--ease-out);
 }
 
 body {
-  background: linear-gradient(to bottom right, #0a111a, #0a111a, #1c2f48, #315480);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: cover;
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--moon);
+  background:
+    radial-gradient(1400px 900px at 70% 0%, color-mix(in srgb, var(--tone) 40%, transparent), transparent 65%),
+    radial-gradient(900px 500px at 0% 45%, rgba(119, 73, 114, 0.16), transparent 60%),
+    var(--night-0);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-app-root {
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
   display: block;
-  min-height: 100%;
+  max-width: 100%;
 }
 
-/* Global section title styles */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+::selection {
+  background: var(--glow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* --- Utilidades -------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding-top: var(--section);
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
 .section-title {
-  font-family: var(--font-primary);
-  font-size: var(--section-title-size);
-  font-weight: var(--section-title-weight);
-  color: var(--color-white);
-  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-  :root {
-    --section-padding: 0 30px;
-    --section-title-size: 1.4rem;
+.section-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--lavender);
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Botones ----------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: var(--moon);
+  color: var(--night-0);
+  transition:
+    background-color 0.2s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    transform 0.15s var(--ease-out);
+}
+
+.btn:hover {
+  background: #fff;
+  box-shadow: 0 0 32px var(--glow);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--moon);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Metadatos (año · duración · género) */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.meta span + span::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+
+/* Aparición al entrar en pantalla (directiva appReveal) */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Transición suave entre páginas (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
 
-/* Mobile large */
-@media (max-width: 768px) {
-  :root {
-    --section-padding: 0 20px;
-    --section-title-size: 1.3rem;
+  .reveal {
+    opacity: 1;
+    translate: none;
   }
-}
 
-/* Mobile small */
-@media (max-width: 425px) {
-  :root {
-    --section-padding: 0 16px;
-    --section-title-size: 1.2rem;
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

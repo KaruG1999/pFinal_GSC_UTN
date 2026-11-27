@@ -1,0 +1,56 @@
+@if (movie(); as movie) {
+  <article>
+    <section class="backdrop" aria-labelledby="titulo">
+      <div class="backdrop-media" aria-hidden="true">
+        <img [src]="movie.backdrop ?? movie.image" [style.object-position]="movie.backdropFocus ?? null" alt="" />
+      </div>
+
+      <div class="container content">
+        <a routerLink="/explorar" class="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          Catálogo
+        </a>
+
+        <p class="type">{{ movie.type }}</p>
+        <h1 id="titulo">{{ movie.title }}</h1>
+        <p class="meta">
+          <span>{{ movie.year }}</span>
+          <span>{{ movie.duration }}</span>
+        </p>
+
+        <ul class="genres" aria-label="Géneros">
+          @for (genre of movie.genres; track genre) {
+            <li>
+              <a routerLink="/explorar" [queryParams]="{ genero: slugOf(genre) }">{{ genre }}</a>
+            </li>
+          }
+        </ul>
+
+        <p class="synopsis">{{ movie.synopsis }}</p>
+
+        <div class="actions">
+          <a class="btn" [href]="trailerUrl()" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+            Ver tráiler
+            <span class="sr-only">(se abre en YouTube)</span>
+          </a>
+          <app-like-button [movieId]="movie.id" [title]="movie.title" size="large" />
+        </div>
+      </div>
+    </section>
+
+    @if (related().length) {
+      <app-movie-row heading="Si te gustó {{ movie.title }}">
+        @for (rel of related(); track rel.id) {
+          <app-movie-card [movie]="rel" />
+        }
+      </app-movie-row>
+    }
+  </article>
+} @else {
+  <section class="container missing">
+    <h1>No encontramos ese título</h1>
+    <p>Puede que el enlace esté mal escrito o que la película ya no esté en el catálogo.</p>
+    <a routerLink="/explorar" class="btn">Ir al catálogo</a>
+  </section>
+}
